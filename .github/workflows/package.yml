@@ -190,6 +190,11 @@ jobs:
           path: uefi-sheng
           submodules: false
 
+      - name: pin ShengUfs cff9525
+        run: |
+          git -C drivers/ShengUfs fetch --depth 1 origin cff9525cb7e81c43ba59a12f349d50685634f02f
+          git -C drivers/ShengUfs checkout --detach FETCH_HEAD
+          git -C drivers/ShengUfs rev-parse HEAD
       - name: select Xcode
         run: |
           XCODE_DEV=""
